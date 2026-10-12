@@ -1,0 +1,50 @@
+dcds structure will consist of multiple linked lists 
+while inserting data, it will be checked against some hashing function, 
+to determine list in which list data to be inserted 
+
+check for is data already exists will also be required to avoid redundace i.e. set property 
+
+struct dcds 
+{
+    list_t** lists; 
+    int nr_elements; 
+}; 
+
+/*
+    @param: - 
+    @ret: status_t 
+        status of operation 
+        returns SUCCESS if succeded, process exists on error 
+*/ 
+status_t create_dcds(void); 
+
+/*
+    @param:
+        dcds_t*: pointer to dcds on which operation to be performed 
+        data_t: data to be inserted 
+    @ret: status_t 
+        status of operation 
+        returns SUCCESS if succeded, 
+        DCDS_DATA_EXISTS if data structure alread has that data
+*/  
+status_t insert_dcds(dcds_t* p_dcds, data_t new_data); 
+
+/*
+    @param:
+        dcds_t*: pointer to dcds on which operation to be performed 
+        data_t: data to be search  
+    @ret: status_t 
+        status of operation 
+        returns SUCCESS if data found, 
+        DCDS_DATA_NOT_FOUND dcds doesnt has @param2 data  
+*/ 
+status_t find(dcds_t* p_dcds, data_t f_data); 
+
+/*
+    @param: 
+        [OUT] dcds_t**: pointer to pointer to data structure to be deleted 
+    @ret: status_t 
+        status of operation 
+        returns SUCCESS  
+*/  
+status_t destroy_dcds(dcds_t** pp_dcds); 

@@ -179,7 +179,7 @@ to_list(data_t* p_array, size_t p_array_size)
 
     p_new_list = create_list(); 
 
-    for(i = 0; i < p_array_size; ++i); 
+    for(i = 0; i < p_array_size; ++i) 
         assert(insert_end(p_new_list, p_array[i]) == SUCCESS); 
 
     return (p_new_list); 
