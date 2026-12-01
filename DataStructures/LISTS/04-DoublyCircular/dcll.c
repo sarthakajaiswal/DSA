@@ -160,7 +160,7 @@ clear_list(list_t* p_list)
     while(p_run != p_list) 
     {
         p_run_next = p_run->next; 
-        free(p_run); 
+        xfree(p_run); 
         p_run = p_run_next; 
     } 
  
@@ -275,7 +275,7 @@ destroy_list(list_t** pp_list)
     if(p_list != NULL) 
     {
         clear_list(p_list); 
-        free(p_list); 
+        xfree(p_list); 
         p_list = NULL; 
         *pp_list = NULL; 
     } 
@@ -321,7 +321,7 @@ reverse_list(list_t* p_list)
     {
         p_run_next = p_run->next; 
         generic_insert(p_list, p_run, p_list->next);
-        p_run = p_run->next;  
+        p_run = p_run_next;  
     } 
 
     return (SUCCESS); 
@@ -361,7 +361,7 @@ concat_lists(list_t* p_list_1, list_t** pp_list_2)
     
     if(is_list_empty(p_list_2) == TRUE) 
     {
-        free(p_list_2); 
+        xfree(p_list_2); 
         p_list_2 = NULL; 
         *pp_list_2 = NULL; 
         return (SUCCESS); 
@@ -372,7 +372,7 @@ concat_lists(list_t* p_list_1, list_t** pp_list_2)
     p_list_2->next->prev = p_list_1->prev;  
     p_list_1->prev = p_list_2->prev; 
 
-    free(p_list_2); 
+    xfree(p_list_2); 
     p_list_2 = NULL; 
     *pp_list_2 = NULL; 
 
@@ -455,6 +455,7 @@ generic_delete(node_t* p_delete_node)
 {
     p_delete_node->prev->next = p_delete_node->next; 
     p_delete_node->next->prev = p_delete_node->prev; 
+    xfree(p_delete_node); 
 } 
 
 node_t* 

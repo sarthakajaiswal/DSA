@@ -12,7 +12,7 @@ struct Vector* create_vector(size_t length)
 
     if(length < 0 || length >= VECTOR_MAX_SIZE) 
     {
-        printf("Size is too big to create vector\n"); 
+        printf("invalid size to create vector\n"); 
         return (NULL); 
     } 
 

@@ -189,7 +189,7 @@ clear_list(list_t* p_list)
     while(p_run != NULL) 
     {
         p_run_next = p_run->next; 
-        free(p_run); 
+        xfree(p_run); 
         p_run = p_run_next; 
     } 
 
@@ -367,7 +367,7 @@ concat_lists(list_t* p_list_1, list_t** pp_list_2)
     if(is_list_empty(p_list_2) == FALSE) 
         p_list_2->next->prev = p_last_node; 
 
-    free(p_list_2); 
+    xfree(p_list_2); 
     *pp_list_2 = NULL; 
 
     return (SUCCESS); 
@@ -430,7 +430,7 @@ destroy_list(list_t** pp_list)
     if(p_list != NULL) 
     {
         clear_list(p_list); 
-        free(p_list); 
+        xfree(p_list); 
         p_list = NULL; 
         *pp_list = NULL; 
     } 
@@ -486,7 +486,7 @@ generic_delete(node_t* p_delete_node)
     if(p_delete_node->next != NULL) 
         p_delete_node->next->prev = p_delete_node->prev; 
 
-    free(p_delete_node); 
+    xfree(p_delete_node); 
     p_delete_node = NULL; 
 } 
 

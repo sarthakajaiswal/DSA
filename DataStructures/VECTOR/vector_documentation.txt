@@ -1,0 +1,275 @@
+************************************************************
+	DOCUMENTATION FOR VECTOR 
+    DATE : 17 OCT 2026
+/************************************************************ 
+
+    our vector module gives following functionalities : 
+        create_vector 
+        insert_start 
+        insert_end 
+        insert_at_index 
+        remove_start 
+        remove_end 
+        remove_index 
+        sort_vector
+        is_vector_empty 
+        get_vector_size 
+        find_data_in_vector 
+        show_vector 
+        destroy_vector
+
+***************************************************************/ 
+
+===================== CREATION ======================
+
+vector_t* create_vector(
+                size_t length       [IN] 
+            ) 
+
+Responsibilities : 
+    creates a new vector and returns the base address of newly allocated vector. 
+
+@return value : vector_t* 
+    base address of newly allocated vector. 
+
+===================== DATA ADDITION ======================
+
+status_t insert_start(
+                vector_t* p_vec,    [IN]
+                int new_data        [IN]
+            )
+
+Responsibilities : 
+    inserts a new_data (@param2) at starting position in vector p_vec(@param1). 
+    NOTE: process terminates if memory allocation fails. 
+Assumptions 
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector in which new_data (@param2) is to be inserted. 
+@param2: data_t 
+    data to be inserted. 
+
+@return value : status_t 
+    status of performed operation 
+    SUCCESS on succesfull insertion  
+
+--------------------------------------------------
+
+status_t insert_end(
+                vector_t* p_vec,    [IN]
+                int new_data        [IN]
+            )
+
+Responsibilities : 
+    inserts a new_data (@param2) at last position in vector p_vec(@param1). 
+    NOTE: process terminates if memory allocation fails. 
+Assumptions 
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector in which new_data (@param2) is to be inserted. 
+@param2: data_t 
+    data to be inserted. 
+
+@return value : status_t 
+    status of performed operation 
+    SUCCESS on succesfull insertion  
+
+--------------------------------------------------
+
+status_t insert_at_index(
+                vector_t* p_vec,    [IN]
+                ssize_t index,      [IN]
+                int new_data        [IN] 
+            )
+
+Responsibilities : 
+    inserts a new_data (@param2) at index number index(@param2) in vector p_vec(@param1). 
+    NOTE: process terminates if memory allocation fails. 
+Assumptions 
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector in which new_data (@param2) is to be inserted. 
+@param2: ssize_t 
+    index at which data to be inserted 
+@param2: data_t 
+    data to be inserted. 
+
+@return value : status_t 
+    status of performed operation 
+    SUCCESS on succesfull insertion  
+    INDEX_OUT_OF_BOUND if out of bound index is provided 
+
+===================== DATA REMOVAL ======================
+
+status_t remove_start(
+                vector_t* p_vec     [IN]
+            )
+
+Responsibilities: 
+    removes the data at start position in vector pointed by p_vec(@param1) 
+
+Assumptions:  
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector whose starting data is to be removed. 
+
+@return value : status_t 
+    status of performed operation 
+    SUCCESS on succesfull insertion  
+    VECTOR_EMPTY if vector is empty 
+
+--------------------------------------------------
+
+status_t remove_end(
+                vector_t* p_vec     [IN]
+            )
+
+Responsibilities: 
+    removes the data at end position in vector pointed by p_vec(@param1)  
+Assumptions:  
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector whose end data is to be removed. 
+
+@return value : status_t 
+    status of performed operation 
+    SUCCESS on succesfull insertion  
+    VECTOR_EMPTY if vector is empty 
+
+--------------------------------------------------
+
+status_t remove_index(
+                vector_t* p_vec,    [IN]
+                ssize_t r_index     [IN] 
+            )
+
+Responsibilities: 
+    removes the data at index number r_index(@param2) in vector pointed by p_vec(@param1) 
+
+Assumptions:  
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector whose data at given index is to be removed. 
+
+@return value : status_t 
+    status of performed operation 
+    SUCCESS on succesfull insertion  
+    INDEX_OUT_OF_BOUND if out of bound index is provided.  
+
+===================== MISCALLENEOUS ======================
+
+void sort_vector(struct 
+            Vector* p_vec   [IN]
+        )
+
+Responsibilities: 
+    sorting vector pointed by p_vec(@param1) in ascending order 
+Assumptions:  
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector to be sorted. 
+
+--------------------------------------------------
+
+status_t is_vector_empty(
+                const vector_t* p_vec   [IN]
+            )
+
+Responsibilities: 
+    check wether the vector p_vec(@param1) is empty or not. 
+
+Assumptions:  
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector to be checked for emptiness. 
+
+@return value : status_t 
+    TRUE if vector is empty 
+    FALSE otherwise 
+
+--------------------------------------------------
+
+ssize_t get_vector_size(
+                const vector_t* p_vec   [IN]
+            )
+
+Responsibilities: 
+    return size of vector at p_Vec(@param1)  
+
+Assumptions:  
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    vector whose size to be returned.  
+
+@return value : ssize_t 
+    length of input vector 
+    -1 if provided vector is invalid. 
+
+--------------------------------------------------
+
+ssize_t find_data_in_vector(
+                const vector_t* p_vec,  [IN] 
+                data_t f_data           [IN]
+            )
+
+Responsibilities: 
+    find whether the f_data (@param2) present in vector or not. 
+    and return index if data is found. 
+
+Assumptions:  
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector in which data is to be searched. 
+
+@param2: data_t 
+    data to be searched 
+
+@return value : ssize_t
+    index of f_data(@param2) in given vector 
+    -1 if data not found. 
+
+--------------------------------------------------
+
+void show_vector(const 
+            vector_t* p_vec,            [IN]
+            const char* msg             [IN] 
+        )   
+
+Responsibilities: 
+    prints all data elements in vector.  
+
+Assumptions:  
+    p_vec (@param1) contains address of valid vector 
+
+@param1: vector_t* 
+    pointer to vector to be printed. 
+
+@param2: const char* 
+    string if any needed to be printed before printing data elements 
+    pass NULL if dont want to print any message 
+
+===================== DESTRUCTION ======================
+
+void destroy_vector(
+                vector_t** pp_vec      [IN-OUT]
+            )
+
+Responsibilities: 
+    deletes vector in pointer whose address is passed in pp_vec(@param1) 
+    and makes that pointer NULL. 
+
+@param1: vector_t**
+    address of pointer variable which holds address of 
+    dynamically allocated instance of vector.
+
+***************************************************************
